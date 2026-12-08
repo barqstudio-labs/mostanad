@@ -67,7 +67,7 @@ export default function App() {
       const pdf = files[0].bytes
       if (op === 'merge') {
         if (files.length < 2) throw new Error('الدمج محتاج ملفين على الأقل')
-        out = await mergePdfs(files.map(f => f.bytes)); name = 'merged.pdf'
+        out = await mergePdfs(files.map(f => f.bytes), files.map(f => f.file.name)); name = 'merged.pdf'
       } else if (op === 'extract') {
         out = await extractPages(pdf, ranges); name = 'pages.pdf'
       } else if (op === 'delete') {
@@ -77,7 +77,7 @@ export default function App() {
       } else if (op === 'numbers') {
         out = await addPageNumbers(pdf, { position, startAt, template: '{n} / {total}' }); name = 'numbered.pdf'
       } else {
-        out = await imagesToPdf(files.map(f => ({ bytes: f.bytes, type: f.file.type }))); name = 'images.pdf'
+        out = await imagesToPdf(files.map(f => ({ bytes: f.bytes, type: f.file.type })), files.map(f => f.file.name)); name = 'images.pdf'
       }
       const blob = new Blob([out as unknown as BlobPart], { type: 'application/pdf' })
       const url = URL.createObjectURL(blob)
