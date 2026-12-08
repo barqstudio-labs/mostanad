@@ -103,7 +103,7 @@ export async function imagesToPdf(images: { bytes: Uint8Array; type: string }[])
   if (images.length === 0) throw new Error('مفيش صور')
   const doc = await PDFDocument.create()
   for (const img of images) {
-    const isPng = img.type.includes('png')
+    const isPng = img.bytes[0] === 0x89 && img.bytes[1] === 0x50
     const embedded = isPng ? await doc.embedPng(img.bytes) : await doc.embedJpg(img.bytes)
     const page = doc.addPage([595.28, 841.89]) // A4
     const { width: pw, height: ph } = page.getSize()
@@ -121,4 +121,43 @@ export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${arNum(bytes)} بايت`
   if (bytes < 1024 * 1024) return `${arNum((bytes / 1024).toFixed(0))} كيلوبايت`
   return `${arNum((bytes / (1024 * 1024)).toFixed(2))} ميجابايت`
+}
+
+/** True when the bytes carry a PDF header near the start. */
+export function looksLikePdf(bytes: Uint8Array): boolean {
+  const head = new TextDecoder('latin1').decode(bytes.subarray(0, 1024))
+  return head.includes('%PDF-')
+}
+
+/** True when the bytes really are a JPEG or PNG, whatever the name or type says. */
+export function looksLikeImage(bytes: Uint8Array): boolean {
+  if (bytes.length < 12) return false
+  const png = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47
+  const jpg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+  return png || jpg
+}
+
+/** One clear Arabic sentence naming the files that could not be read. */
+export function badFileMessage(names: string[], kind: 'pdf' | 'image'): string {
+  const list = names.map(n => `«${n}»`).join('، ')
+  if (kind === 'image') {
+    return names.length === 1
+      ? `الصورة ${list} مش JPG أو PNG صالح — جرّب صورة تانية`
+      : `عدد الصور اللي مش JPG أو PNG صالح: ${arNum(names.length)} — ${list} — جرّب صور تانية`
+  }
+  return names.length === 1
+    ? `الملف ${list} مش PDF صالح — جرّب ملف تاني`
+    : `عدد الملفات اللي مش PDF صالح: ${arNum(names.length)} — ${list} — جرّب ملفات تانية`
+}
+
+/** Turns any error into Arabic. No library text ever reaches the user. */
+export function arabicError(e: unknown, names: string[] = [], kind: 'pdf' | 'image' = 'pdf'): string {
+  const msg = e instanceof Error ? e.message : ''
+  if (/[\u0600-\u06FF]/.test(msg)) return msg
+  if (/pdf header|failed to parse|invalid pdf|cannot parse|expected instance|stream/i.test(msg)) {
+    return badFileMessage(names, kind)
+  }
+  const one = names.length === 1 ? ` «${names[0]}»` : ''
+  if (/encrypt/i.test(msg)) return `الملف${one} محمي بكلمة سر — مش قادر أفتحه`
+  return `مش قدرت أعالج الملف${one} — جرّب ملف تاني`
 }
