@@ -34,14 +34,13 @@ export async function mergePdfs(files: Uint8Array[], names: string[] = []): Prom
   const out = await PDFDocument.create()
   for (let i = 0; i < files.length; i++) {
     const bytes = files[i]
-    let src
     try {
-      src = await PDFDocument.load(bytes, { ignoreEncryption: true })
+      const src = await PDFDocument.load(bytes, { ignoreEncryption: true })
+      const pages = await out.copyPages(src, src.getPageIndices())
+      pages.forEach(p => out.addPage(p))
     } catch (e) {
       throw new Error(arabicError(e, names[i] ? [names[i]] : []))
     }
-    const pages = await out.copyPages(src, src.getPageIndices())
-    pages.forEach(p => out.addPage(p))
   }
   return out.save()
 }
