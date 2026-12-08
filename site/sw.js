@@ -1,5 +1,5 @@
-/* قسمة service worker: offline-first for the app shell, same-origin only. */
-const CACHE = 'qisma-mx78l8cn'
+/* مستند service worker: offline-first for the app shell, same-origin only. */
+const CACHE = 'mostanad-mx78l8cn'
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png']
 
 self.addEventListener('install', event => {
