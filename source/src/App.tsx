@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   mergePdfs, extractPages, deletePages, rotatePages, addPageNumbers, imagesToPdf, formatBytes,
+  looksLikePdf, looksLikeImage, badFileMessage, arabicError,
 } from './ops.ts'
 
 type Op = 'merge' | 'extract' | 'delete' | 'rotate' | 'numbers' | 'images'
@@ -57,6 +58,10 @@ export default function App() {
     setError(''); setResult(null); setBusy(true)
     try {
       if (files.length === 0) throw new Error('اختار ملف الأول')
+      const bad = op === 'images'
+        ? files.filter(f => !looksLikeImage(f.bytes)).map(f => f.file.name)
+        : files.filter(f => !looksLikePdf(f.bytes)).map(f => f.file.name)
+      if (bad.length > 0) throw new Error(badFileMessage(bad, op === 'images' ? 'image' : 'pdf'))
       let out: Uint8Array
       let name = 'mostanad.pdf'
       const pdf = files[0].bytes
@@ -78,7 +83,7 @@ export default function App() {
       const url = URL.createObjectURL(blob)
       setResult({ url, name, size: blob.size, inputSize: totalIn })
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'حصل خطأ غير متوقع')
+      setError(arabicError(e, files.map(f => f.file.name), op === 'images' ? 'image' : 'pdf'))
     } finally {
       setBusy(false)
     }
@@ -175,7 +180,7 @@ export default function App() {
           {busy ? 'جاري التنفيذ…' : 'نفّذ'}
         </button>
 
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
 
         {result && (
           <div className="result">
