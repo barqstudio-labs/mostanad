@@ -115,8 +115,10 @@ export async function imagesToPdf(images: { bytes: Uint8Array; type: string }[])
   return doc.save()
 }
 
+const arNum = (v: number | string): string => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d])
+
 export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} بايت`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} كيلوبايت`
-  return `${(bytes / (1024 * 1024)).toFixed(2)} ميجابايت`
+  if (bytes < 1024) return `${arNum(bytes)} بايت`
+  if (bytes < 1024 * 1024) return `${arNum((bytes / 1024).toFixed(0))} كيلوبايت`
+  return `${arNum((bytes / (1024 * 1024)).toFixed(2))} ميجابايت`
 }
