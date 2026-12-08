@@ -1,3 +1,4 @@
+// كل رسالة خطأ بتوصل للمستخدم لازم تبقى عربية — شوف arabicError في ops.ts
 import { useEffect, useMemo, useState } from 'react'
 import {
   mergePdfs, extractPages, deletePages, rotatePages, addPageNumbers, imagesToPdf, formatBytes,
