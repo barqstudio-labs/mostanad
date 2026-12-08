@@ -29,11 +29,17 @@ export function parseRanges(rawInput: string, pageCount: number): number[] {
   return [...out].sort((a, b) => a - b)
 }
 
-export async function mergePdfs(files: Uint8Array[]): Promise<Uint8Array> {
+export async function mergePdfs(files: Uint8Array[], names: string[] = []): Promise<Uint8Array> {
   if (files.length === 0) throw new Error('مفيش ملفات')
   const out = await PDFDocument.create()
-  for (const bytes of files) {
-    const src = await PDFDocument.load(bytes, { ignoreEncryption: true })
+  for (let i = 0; i < files.length; i++) {
+    const bytes = files[i]
+    let src
+    try {
+      src = await PDFDocument.load(bytes, { ignoreEncryption: true })
+    } catch (e) {
+      throw new Error(arabicError(e, names[i] ? [names[i]] : []))
+    }
     const pages = await out.copyPages(src, src.getPageIndices())
     pages.forEach(p => out.addPage(p))
   }
@@ -99,12 +105,18 @@ export async function addPageNumbers(bytes: Uint8Array, opts: NumberOptions): Pr
   return doc.save()
 }
 
-export async function imagesToPdf(images: { bytes: Uint8Array; type: string }[]): Promise<Uint8Array> {
+export async function imagesToPdf(images: { bytes: Uint8Array; type: string }[], names: string[] = []): Promise<Uint8Array> {
   if (images.length === 0) throw new Error('مفيش صور')
   const doc = await PDFDocument.create()
-  for (const img of images) {
+  for (let i = 0; i < images.length; i++) {
+    const img = images[i]
     const isPng = img.bytes[0] === 0x89 && img.bytes[1] === 0x50
-    const embedded = isPng ? await doc.embedPng(img.bytes) : await doc.embedJpg(img.bytes)
+    let embedded
+    try {
+      embedded = isPng ? await doc.embedPng(img.bytes) : await doc.embedJpg(img.bytes)
+    } catch (e) {
+      throw new Error(arabicError(e, names[i] ? [names[i]] : [], 'image'))
+    }
     const page = doc.addPage([595.28, 841.89]) // A4
     const { width: pw, height: ph } = page.getSize()
     const scale = Math.min(pw / embedded.width, ph / embedded.height)
