@@ -94,10 +94,11 @@ export default function App() {
       )}
       <header className="app-header">
         <div className="brand">
-          <svg className="logo-mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M10 4h13l7 7v25H10z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
-            <path d="M23 4v7h7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
-            <path d="M14 22h12M14 27h9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <svg className="logo-mark" width="38" height="38" viewBox="0 0 48 48" role="img" aria-label="شعار مستند">
+            <rect width="48" height="48" rx="12" fill="currentColor" />
+            <path d="M17 11h10l6 6v20H17z" fill="#fff" />
+            <path d="M27 11v6h6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" />
+            <path d="M21 25h8M21 30h6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
           </svg>
           <div className="brand-text">
             <span className="brand-name">مستند</span>
