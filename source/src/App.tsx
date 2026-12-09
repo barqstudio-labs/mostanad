@@ -9,11 +9,11 @@ type Op = 'merge' | 'extract' | 'delete' | 'rotate' | 'numbers' | 'images'
 
 const OPS: { id: Op; label: string; hint: string }[] = [
   { id: 'merge', label: 'دمج', hint: 'اختار ملفين PDF أو أكتر وهيتجمعوا بالترتيب' },
-  { id: 'extract', label: 'استخراج صفحات', hint: 'مثال: 1-3, 5' },
-  { id: 'delete', label: 'حذف صفحات', hint: 'مثال: 2, 7-9' },
+  { id: 'extract', label: 'استخراج', hint: 'مثال: 1-3, 5' },
+  { id: 'delete', label: 'حذف', hint: 'مثال: 2, 7-9' },
   { id: 'rotate', label: 'تدوير', hint: 'اختار الصفحات أو سيبها فاضية لكل الملف' },
-  { id: 'numbers', label: 'أرقام صفحات', hint: 'بتتضاف أسفل كل صفحة' },
-  { id: 'images', label: 'صور إلى PDF', hint: 'JPG أو PNG، كل صورة في صفحة A4' },
+  { id: 'numbers', label: 'ترقيم', hint: 'بتتضاف أسفل كل صفحة' },
+  { id: 'images', label: 'صور', hint: 'JPG أو PNG، كل صورة في صفحة A4' },
 ]
 
 interface PickedFile { file: File; bytes: Uint8Array }
