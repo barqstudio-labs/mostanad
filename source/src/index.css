@@ -60,7 +60,7 @@ html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-fa
 
 .btn-primary { font-family: inherit; font-size: 15px; font-weight: 800; padding: 12px 18px; border-radius: 12px; border: none; cursor: pointer; background: var(--blue); color: #fff; text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; }
 .btn-primary:hover:not(:disabled) { background: var(--blue-mid); }
-.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary:disabled { opacity: 1; background: var(--disabled-bg); color: var(--disabled-ink); cursor: not-allowed; }
 
 .error { color: var(--red); font-size: 13px; }
 .result { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; background: var(--blue-soft); border: 1px solid var(--border); font-size: 13.5px; color: var(--green); font-weight: 700; }
@@ -118,3 +118,4 @@ button:active { transform: translateY(1px); }
   .dropzone { background: var(--card); }
   .file-list li { background: var(--card); }
 }
+:root { --disabled-bg: var(--blue-soft); --disabled-ink: var(--muted); --disabled-line: var(--border); }
