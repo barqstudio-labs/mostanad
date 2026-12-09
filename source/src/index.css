@@ -5,6 +5,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
+  color-scheme: light;
   --blue: #1e3a5f;
   --blue-mid: #2a5488;
   --blue-soft: #e6edf6;
@@ -78,7 +79,7 @@ html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-fa
 }
 html, body { line-height: 1.75; letter-spacing: 0; }
 button, .tab, input, select, textarea { min-height: 48px; }
-.tab { display: inline-flex; align-items: center; justify-content: center; }
+.tab { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; }
 button:focus-visible, .tab:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: none; box-shadow: var(--focus); }
 button { border-radius: var(--r-md); transition: background-color .16s ease, box-shadow .16s ease, transform .16s ease; }
 button:active { transform: translateY(1px); }
