@@ -1,5 +1,5 @@
 // كل رسالة خطأ بتوصل للمستخدم لازم تبقى عربية — شوف arabicError في ops.ts
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   mergePdfs, extractPages, deletePages, rotatePages, addPageNumbers, imagesToPdf, formatBytes,
   looksLikePdf, looksLikeImage, badFileMessage, arabicError,
@@ -29,6 +29,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [result, setResult] = useState<{ url: string; name: string; size: number; inputSize: number } | null>(null)
   const [updateReady, setUpdateReady] = useState(false)
+  const fileInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     const onUpdate = () => setUpdateReady(true)
@@ -124,11 +125,24 @@ export default function App() {
       <main className="card">
         <p className="hint">{OPS.find(o => o.id === op)!.hint}</p>
 
-        <label className="dropzone">
-          <input type="file" accept={accept} multiple={op === 'merge' || op === 'images'} onChange={e => pick(e.target.files)} hidden />
+        <input
+          ref={fileInput}
+          type="file"
+          accept={accept}
+          multiple={op === 'merge' || op === 'images'}
+          onChange={e => pick(e.target.files)}
+          hidden
+        />
+        <button
+          type="button"
+          className="dropzone"
+          onClick={() => fileInput.current?.click()}
+          onDragOver={e => e.preventDefault()}
+          onDrop={e => { e.preventDefault(); pick(e.dataTransfer.files) }}
+        >
           <span className="drop-title">اختار {op === 'images' ? 'صور' : 'ملفات PDF'}</span>
           <span className="drop-sub">أو اسحبها هنا · مفيش رفع، كله بيتعالج في المتصفح</span>
-        </label>
+        </button>
 
         {files.length > 0 && (
           <ul className="file-list">
