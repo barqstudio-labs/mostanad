@@ -90,3 +90,31 @@ button:active { transform: translateY(1px); }
   .card { width: min(100% - 36px, 1000px); box-shadow: var(--shadow-md); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #13171e;
+    --card: #232830;
+    --ink: #edf0f6;
+    --muted: #a2aab5;
+    --dim: #a2aab5;
+    --border: #6c7583;
+    --line: #3f4752;
+    --blue: #89b4ed;
+    --blue-mid: #6694d2;
+    --blue-soft: #2c323b;
+    --red: #f07f77;
+    --green: #6dc88f;
+    --on-brand: #151f2c;
+    --focus: 0 0 0 3px color-mix(in srgb, #89c3fe 55%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.45);
+    --shadow-md: 0 2px 4px rgba(0,0,0,.5), 0 12px 28px rgba(0,0,0,.4);
+  }
+  .tab.active, .btn-primary { color: var(--on-brand); }
+  .update-banner { background: var(--card); border-color: var(--border); color: var(--ink); }
+  .update-banner button { background: var(--blue-soft); color: var(--ink); }
+  .dropzone { background: var(--card); }
+  .file-list li { background: var(--card); }
+}
